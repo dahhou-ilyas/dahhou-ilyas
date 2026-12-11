@@ -1,0 +1,24 @@
+{
+ "size": 18,
+ "index": {
+  "java": 0,
+  "javascript": 1,
+  "typescript": 2,
+  "go": 3,
+  "react": 4,
+  "spring": 5,
+  "nodejs": 6,
+  "express": 7,
+  "postgresql": 8,
+  "mysql": 9,
+  "mongodb": 10,
+  "firebase": 11,
+  "docker": 12,
+  "kubernetes": 13,
+  "argocd": 14,
+  "aws": 15,
+  "kafka": 16,
+  "jest": 17,
+  "figma": 18
+ }
+}

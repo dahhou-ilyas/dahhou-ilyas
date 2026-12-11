@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Ilyas Dahhou — Software Engineer · Full Stack Developer. A hooded mage holding a glowing staff under a blood moon." />
+<img src="assets/banner.svg" width="100%" alt="Ilyas Dahhou — Backend Engineer · Java / Spring · LLM integration. “The model proposes, the code disposes.” A hooded mage holding a glowing staff under a blood moon." />
 
-<img src="assets/about.svg" width="100%" alt="Legend — Passionate software engineer with expertise in full-stack development, cloud technologies, and modern software architecture. I focus on building scalable applications and implementing DevOps best practices to deliver high-quality solutions. Current quests: microservices architecture with Spring Boot and React; learning advanced Kubernetes orchestration and cloud-native technologies; open to collaborate on open-source projects and innovative solutions; ask me about Java, React, Docker, and cloud deployment strategies." />
+<img src="assets/about.svg" width="100%" alt="Legend — Backend engineer who builds Java/Spring services and ships LLM features safely: the model can only propose, Java code validates everything, and a human approves every write. I measure quality with evals, not with vibes. Class: Backend Engineer, Java / Spring. Arcane arts: LLM integration with tool calling, RAG, MCP and evals. Academy: INPT, engineering degree. Tongues: Arabic, French, English. Side quests: games and generative art in Go." />
 
-<img src="assets/grimoire.svg" width="100%" alt="Grimoire — Languages & Frameworks: Java, JavaScript, TypeScript, Go, React, Spring Boot, Node.js, Express.js. Databases & Storage: PostgreSQL, MySQL, MongoDB, Firebase. DevOps & Cloud: Docker, Kubernetes, ArgoCD, AWS, Apache Kafka. Tools & Testing: Jest, Figma." />
+<img src="assets/questboard.svg" width="100%" alt="Forge & Arcade — Jedi: a Redis-compatible server written in Java. Kasbah & Djinn: a game LiveOps backend and Djinn, its LLM assistant. Kasbah Run: a Go game that runs in the browser. Grimoire: spaced repetition in the terminal. Zellige: generative Moroccan tile patterns. Indexgolf: a puzzle game about PostgreSQL indexes." />
+
+<img src="assets/spellbook.svg" width="100%" alt="Spellbook — Backend: Java, Spring Boot, Go, Node.js, Express.js. AI & LLM: Spring AI, Ollama, pgvector, MCP. Databases: PostgreSQL, MySQL, MongoDB, Firebase. Frontend, mobile & tools: TypeScript, JavaScript, React, React Native, Next.js, Angular, Jest, Figma. DevOps & observability: Docker, Kubernetes, ArgoCD, GitHub Actions, GitLab CI, Prometheus, Grafana, AWS, Kafka." />
 
 <img src="assets/dungeon-frame.svg" width="100%" alt="Dungeon of Commits — a spectral serpent crawls through my GitHub contribution graph." />
 
@@ -21,19 +23,30 @@
 <details>
 <summary>📜 Plain-text scroll</summary>
 
-**Ilyas DAHHOU** — Software Engineer | Full Stack Developer
+**Ilyas DAHHOU** — Backend Engineer · Java / Spring · LLM integration
 
-Passionate software engineer with expertise in full-stack development, cloud technologies, and modern software architecture. I focus on building scalable applications and implementing DevOps best practices to deliver high-quality solutions.
+> *The model proposes, the code disposes.*
 
-- 🔭 Working on microservices architecture with Spring Boot and React
-- 🌱 Learning advanced Kubernetes orchestration and cloud-native technologies
-- 👯 Open to collaborate on open-source projects and innovative solutions
-- 💬 Ask me about Java, React, Docker, and cloud deployment strategies
+Backend engineer who builds Java/Spring services and ships LLM features safely: the model can only propose, Java code validates everything, and a human approves every write. I measure quality with evals, not with vibes.
 
-**Languages & Frameworks:** Java, JavaScript, TypeScript, Go, React, Spring Boot, Node.js, Express.js
-**Databases & Storage:** PostgreSQL, MySQL, MongoDB, Firebase
-**DevOps & Cloud:** Docker, Kubernetes, ArgoCD, AWS, Apache Kafka
-**Tools & Testing:** Jest, Figma
+- 🎓 INPT — engineering degree
+- 🗣️ Arabic, French, English
+- 🎮 Side quests: games and generative art in Go
+
+**Projects**
+- **Jedi** — a Redis-compatible server written in Java (NIO, RESP, JUnit)
+- **Kasbah & Djinn** — a game LiveOps backend and Djinn, its LLM assistant (Spring Boot, Spring AI, MCP)
+- **Kasbah Run** — a Go game that runs in the browser (Ebitengine, WebAssembly)
+- **Grimoire** — spaced repetition in the terminal (Go, Bubble Tea, SQLite)
+- **Zellige** — generative Moroccan tile patterns (Go, SVG)
+- **Indexgolf** — a puzzle game about PostgreSQL indexes (Go, Bubble Tea)
+
+**Stack**
+- **Backend:** Java, Spring Boot, Go, Node.js, Express.js
+- **AI & LLM:** Spring AI, Ollama, pgvector, MCP
+- **Databases:** PostgreSQL, MySQL, MongoDB, Firebase
+- **Frontend, mobile & tools:** TypeScript, JavaScript, React, React Native, Next.js, Angular, Jest, Figma
+- **DevOps & observability:** Docker, Kubernetes, ArgoCD, GitHub Actions, GitLab CI, Prometheus, Grafana, AWS, Kafka
 
 [LinkedIn](https://www.linkedin.com/in/ilyas-dahhou) · [Email](mailto:dahhou.ilyass@gmail.com) · [GitHub](https://github.com/dahhou-ilyas)
 

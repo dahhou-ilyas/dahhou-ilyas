@@ -19,6 +19,14 @@
   "aws": 15,
   "kafka": 16,
   "jest": 17,
-  "figma": 18
+  "figma": 18,
+  "reactnative": 19,
+  "nextjs": 20,
+  "angular": 21,
+  "ollama": 22,
+  "githubactions": 23,
+  "gitlab": 24,
+  "prometheus": 25,
+  "grafana": 26
  }
 }

@@ -39,6 +39,14 @@ ICONS = {
     "kafka": ("apachekafka/apachekafka-original", 60, 3),
     "jest": ("jest/jest-plain", 100, 0),
     "figma": ("figma/figma-original", 110, 0),
+    "reactnative": ("reactnative/reactnative-original", 110, 0),
+    "nextjs": ("nextjs/nextjs-original", 110, 0),
+    "angular": ("angular/angular-original", 110, 0),
+    "ollama": ("ollama/ollama-original", 100, 0),
+    "githubactions": ("githubactions/githubactions-original", 110, 0),
+    "gitlab": ("gitlab/gitlab-original", 110, 0),
+    "prometheus": ("prometheus/prometheus-original", 110, 0),
+    "grafana": ("grafana/grafana-original", 110, 0),
 }
 OUTLINE = (5, 2, 8, 255)
 

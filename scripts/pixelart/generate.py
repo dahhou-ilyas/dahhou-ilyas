@@ -138,7 +138,7 @@ def flicker_frames(svg: SVG, frames, x, y, pal, name, dur=0.45):
 # --------------------------------------------------------------------------
 def banner():
     H = 136
-    svg = SVG(W, H, "Ilyas Dahhou — Software Engineer · Full Stack Developer",
+    svg = SVG(W, H, "Ilyas Dahhou — Backend Engineer · Java / Spring · LLM integration",
               "A hooded mage holding a glowing staff under a blood moon, a ruined castle in the distance.")
     cv = Canvas(W, H)
     night_sky(cv, 112, seed=7, stars=120)
@@ -257,8 +257,8 @@ def banner():
     TITLE.render("Ilyas Dahhou")
     cv.text(tx, 14, "Ilyas Dahhou", TITLE, BONE[0], outline=OUTLINE,
             shadow=(RED[1], (1, 2)), gradient=[BONE[0], BONE[0], BONE[1], BONE[1], BONE[2]])
-    cv.text(tx + 1, 49, "Software Engineer  ·  Full Stack Developer", SMALL, BONE[1], shadow=(OUTLINE, (1, 1)))
-    cv.text(tx + 1, 61, "Summoner of microservices & cloud spells", SMALL, ARCANE[3], shadow=(OUTLINE, (1, 1)))
+    cv.text(tx + 1, 49, "Backend Engineer  ·  Java / Spring  ·  LLM integration", SMALL, BONE[1], shadow=(OUTLINE, (1, 1)))
+    cv.text(tx + 1, 61, "\"The model proposes, the code disposes.\"", SMALL, ARCANE[3], shadow=(OUTLINE, (1, 1)))
     # little rune divider
     for i in range(0, 60, 4):
         cv.set(tx + 2 + i, 44, RED[2] if i % 8 else GOLD[2])
@@ -474,26 +474,35 @@ def load_icons():
                 if a > 0:
                     c.set(x, y, f"#{r:02x}{g:02x}{b:02x}")
         icons[name] = c
-    for name, rows, pal in (("go", S.GOPHER, S.GOPHER_PAL), ("mysql", S.DOLPHIN, S.DOLPHIN_PAL)):
+    for name, rows, pal in (("go", S.GOPHER, S.GOPHER_PAL), ("mysql", S.DOLPHIN, S.DOLPHIN_PAL),
+                            ("mcp", S.PLUG, S.PLUG_PAL), ("pgvector", S.VECTOR, S.VECTOR_PAL)):
         c = Canvas(n, n)
         h = len(rows)
         c.sprite(1, 1 + (n - 2 - h) // 2, rows, pal)
         c.outline(OUTLINE)
         icons[name] = c
+    # Spring AI: the Spring leaf with an arcane sparkle
+    sp = Canvas(n, n)
+    sp.blit(icons["spring"])
+    for (x, y, c) in ((14, 0, ARCANE[4]), (14, 1, ARCANE[5]), (13, 1, ARCANE[4]), (15, 1, ARCANE[4]),
+                      (14, 2, ARCANE[4]), (16, 3, ARCANE[3]), (12, 3, ARCANE[3])):
+        sp.set(x, y, c)
+    icons["springai"] = sp
     return icons
 
 
 # --------------------------------------------------------------------------
 # 2. About me -> "The Legend"
 # --------------------------------------------------------------------------
-ABOUT = ("Passionate software engineer with expertise in full-stack development, cloud "
-         "technologies, and modern software architecture. I focus on building scalable "
-         "applications and implementing DevOps best practices to deliver high-quality solutions.")
-QUESTS = [
-    ("swords", "Forging:", "microservices architecture with Spring Boot and React"),
-    ("potion", "Studying:", "advanced Kubernetes orchestration and cloud-native technologies"),
-    ("shield", "Allies wanted:", "open to collaborate on open-source projects and innovative solutions"),
-    ("crystal", "Ask the oracle:", "about Java, React, Docker, and cloud deployment strategies"),
+ABOUT = ("Backend engineer who builds Java/Spring services and ships LLM features safely: "
+         "the model can only propose, Java code validates everything, and a human approves "
+         "every write. I measure quality with evals, not with vibes.")
+TRAITS = [
+    ("swords", "Class:", "Backend Engineer, Java / Spring"),
+    ("crystal", "Arcane arts:", "LLM integration with tool calling, RAG, MCP and evals"),
+    ("shield", "Academy:", "INPT, engineering degree"),
+    ("scroll", "Tongues:", "Arabic, French, English"),
+    ("die", "Side quests:", "games and generative art in Go"),
 ]
 
 
@@ -501,7 +510,7 @@ def about():
     tx0, tx1 = 50, 270
     para = BODY.wrap(ABOUT, tx1 - tx0)
     quests = []
-    for icon, label, text in QUESTS:
+    for icon, label, text in TRAITS:
         quests.append((icon, rich_lines([(label, GOLD[2]), (text, BONE[1])], BODY, tx1 - tx0 - 16)))
     LH = 12
     y_par = 42
@@ -509,8 +518,8 @@ def about():
     y_items = y_q + 16
     h_items = sum(len(ls) * LH + 5 for _, ls in quests)
     H = y_items + h_items + 14
-    svg = SVG(W, H, "The Legend — About me", ABOUT + " Current quests: " +
-              "; ".join(f"{l} {t}" for _, l, t in QUESTS))
+    svg = SVG(W, H, "Legend — About me", ABOUT + " " +
+              " ".join(f"{l} {t}." for _, l, t in TRAITS))
     cv = Canvas(W, H)
     stone_wall(cv, 0, 0, W, H, seed=12, dark=True)
 
@@ -527,9 +536,10 @@ def about():
     section_title(cv, 5, "Legend")
     for i, line in enumerate(para):
         cv.text(tx0, y_par + i * LH, line, BODY, BONE[0], shadow=(OUTLINE, (1, 1)))
-    small_heading(cv, W // 2, y_q, "CURRENT QUESTS", RED[3], rule=None, align="center")
+    small_heading(cv, W // 2, y_q, "CHARACTER SHEET", RED[3], rule=None, align="center")
     sprites = {"swords": (S.SWORDS, S.SWORDS_PAL), "potion": (S.POTION, S.POTION_PAL),
-               "shield": (S.SHIELD, S.SHIELD_PAL), "crystal": (S.CRYSTAL, S.CRYSTAL_PAL)}
+               "shield": (S.SHIELD, S.SHIELD_PAL), "crystal": (S.CRYSTAL, S.CRYSTAL_PAL),
+               "scroll": (S.SCROLL, S.SCROLL_PAL), "die": (S.DIE, S.DIE_PAL)}
     y = y_items
     for icon, lines in quests:
         spr, pal = sprites[icon]
@@ -555,21 +565,27 @@ def about():
 # --------------------------------------------------------------------------
 STACK = {
     "left": [
-        ("LANGUAGES & FRAMEWORKS", [("java", "Java"), ("javascript", "JavaScript"), ("typescript", "TypeScript"),
-                                    ("go", "Go"), ("react", "React"), ("spring", "Spring Boot"),
-                                    ("nodejs", "Node.js"), ("express", "Express.js")]),
-        ("TOOLS & TESTING", [("jest", "Jest"), ("figma", "Figma")]),
+        ("BACKEND", [("java", "Java"), ("spring", "Spring Boot"), ("go", "Go"),
+                     ("nodejs", "Node.js"), ("express", "Express.js")]),
+        ("AI & LLM", [("springai", "Spring AI"), ("ollama", "Ollama"), ("pgvector", "pgvector"),
+                      ("mcp", "MCP")]),
+        ("DATABASES", [("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("mongodb", "MongoDB"),
+                       ("firebase", "Firebase")]),
     ],
     "right": [
-        ("DEVOPS & CLOUD", [("docker", "Docker"), ("kubernetes", "Kubernetes"), ("argocd", "ArgoCD"),
-                            ("aws", "AWS"), ("kafka", "Apache Kafka")]),
-        ("DATABASES & STORAGE", [("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("mongodb", "MongoDB"),
-                                 ("firebase", "Firebase")]),
+        ("FRONTEND, MOBILE & TOOLS", [("typescript", "TypeScript"), ("javascript", "JavaScript"),
+                                      ("react", "React"), ("reactnative", "React Native"),
+                                      ("nextjs", "Next.js"), ("angular", "Angular"),
+                                      ("jest", "Jest"), ("figma", "Figma")]),
+        ("DEVOPS & OBSERVABILITY", [("docker", "Docker"), ("kubernetes", "Kubernetes"),
+                                    ("argocd", "ArgoCD"), ("githubactions", "GitHub Actions"),
+                                    ("gitlab", "GitLab CI"), ("prometheus", "Prometheus"),
+                                    ("grafana", "Grafana"), ("aws", "AWS"), ("kafka", "Kafka")]),
     ],
 }
 
 
-def grimoire():
+def arsenal():
     icons = load_icons()
     ROW = 22
 
@@ -581,10 +597,10 @@ def grimoire():
     H = by + ph + 20
     alt = "; ".join(f"{t.title()}: " + ", ".join(n for _, n in items)
                     for side in STACK.values() for t, items in side)
-    svg = SVG(W, H, "The Grimoire — Technical stack", alt)
+    svg = SVG(W, H, "Spellbook — Technical stack", alt)
     cv = Canvas(W, H)
     stone_wall(cv, 0, 0, W, H, seed=31, dark=True)
-    section_title(cv, 5, "Grimoire")
+    section_title(cv, 5, "Spellbook")
 
     # book: leather cover, page stack, two pages
     bx0, bx1 = 8, W - 8
@@ -632,12 +648,134 @@ def grimoire():
                 cx = x0 + 10 + (i % 2) * colw
                 cy = y + (i // 2) * ROW
                 cv.blit(icons[key], cx, cy)
-                cv.text(cx + 21, cy + 5, name, SMALL, INK)
+                if SMALL.length(name) > colw - 22 and " " in name:
+                    top, bottom = name.split(" ", 1)
+                    cv.text(cx + 21, cy + 1, top, SMALL, INK)
+                    cv.text(cx + 21, cy + 9, bottom, SMALL, INK)
+                else:
+                    cv.text(cx + 21, cy + 5, name, SMALL, INK)
             y += ((len(items) + 1) // 2) * ROW + 6
     border(cv)
     svg.add(cv)
     return svg
 
+
+
+# --------------------------------------------------------------------------
+# 3. Projects -> "Quest Board": parchment notices pinned on a wooden board
+#    red seal = forge (main projects), violet seal = arcade (side quests)
+# --------------------------------------------------------------------------
+PROJECTS = [
+    ("JEDI", "forge", "A Redis-compatible server written in Java.", "Java · NIO · RESP · JUnit"),
+    ("KASBAH & DJINN", "forge", "A game LiveOps backend and Djinn, its LLM assistant.",
+     "Spring Boot · Spring AI · MCP · RAG"),
+    ("KASBAH RUN", "arcade", "A Go game that runs in the browser.", "Go · Ebitengine · WebAssembly"),
+    ("GRIMOIRE", "arcade", "Spaced repetition in the terminal.", "Go · Bubble Tea · SQLite"),
+    ("ZELLIGE", "arcade", "Generative Moroccan tile patterns.", "Go · geometry · SVG"),
+    ("INDEXGOLF", "arcade", "A puzzle game about PostgreSQL indexes.", "Go · PostgreSQL · Bubble Tea"),
+]
+
+
+def wrap_tags(text, font, max_w):
+    """Wrap 'a · b · c' between tags, so that no line starts with a dot."""
+    lines, cur = [], ""
+    for t in text.split(" · "):
+        test = f"{cur} · {t}" if cur else t
+        if cur and font.length(test) > max_w:
+            lines.append(cur)
+            cur = t
+        else:
+            cur = test
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def questboard():
+    NW, GAP = 92, 6
+
+    def need(p):
+        return 20 + 9 * len(SMALL.wrap(p[2], NW - 10)) + 3 + 9 * len(wrap_tags(p[3], SMALL, NW - 10)) + 14
+
+    row_h = [max(need(p) for p in PROJECTS[k:k + 3]) for k in range(0, len(PROJECTS), 3)]
+    bx0, by0 = 10, 36
+    bw = 3 * NW + 4 * GAP
+    rows = len(row_h)
+    bh = sum(row_h) + (rows + 1) * GAP + 12
+    H = by0 + bh + 10
+    alt = "; ".join(f"{n.title()}: {d} ({st})" for n, _, d, st in PROJECTS)
+    svg = SVG(W, H, "Forge & Arcade — Projects", alt)
+    cv = Canvas(W, H)
+    stone_wall(cv, 0, 0, W, H, seed=61, dark=True)
+    section_title(cv, 5, "Forge & Arcade")
+
+    # wooden board with planks
+    x0 = (W - bw) // 2
+    cv.rect(x0 - 3, by0 - 3, bw + 6, bh + 6, OUTLINE)
+    cv.rect(x0 - 2, by0 - 2, bw + 4, bh + 4, WOOD[1])
+    r = rng(8)
+    py = by0
+    while py < by0 + bh:
+        ph = 9
+        col = r.choice([WOOD[2], WOOD[2], WOOD[3]])
+        cv.rect(x0, py, bw, min(ph, by0 + bh - py), col)
+        cv.rect(x0, py, bw, 1, hexmix(col, "#ffffff", 0.08))
+        cv.rect(x0, py + ph - 1, bw, 1, WOOD[1])
+        for _ in range(10):  # grain
+            gx = r.randrange(x0, x0 + bw - 8)
+            gy = py + r.randrange(2, ph - 2)
+            cv.rect(gx, gy, r.randrange(3, 9), 1, WOOD[1] if col == WOOD[2] else WOOD[2])
+        py += ph
+    # frame
+    cv.frame(x0 - 2, by0 - 2, bw + 4, bh + 4, WOOD[0])
+    for (x, y) in ((x0 - 1, by0 - 1), (x0 + bw - 2, by0 - 1), (x0 - 1, by0 + bh - 2), (x0 + bw - 2, by0 + bh - 2)):
+        cv.rect(x, y, 3, 3, GOLD[1])
+        cv.set(x + 1, y + 1, GOLD[3])
+
+    for i, (name, kind, desc, stack) in enumerate(PROJECTS):
+        nx = x0 + GAP + (i % 3) * (NW + GAP)
+        NH = row_h[i // 3]
+        ny = by0 + GAP + 4 + sum(row_h[:i // 3]) + (i // 3) * GAP
+        rr = rng(100 + i)
+        paper = PARCH[0] if i % 2 == 0 else "#ead6a6"
+        # shadow, paper, torn bottom edge
+        cv.rect(nx + 2, ny + 2, NW, NH, WOOD[0])
+        cv.rect(nx, ny, NW, NH, paper)
+        cv.frame(nx, ny, NW, NH, PARCH[3])
+        for x in range(nx, nx + NW):
+            if rr.random() < 0.35:
+                cv.set(x, ny + NH - 1, WOOD[0] if rr.random() < 0.5 else None)
+                cv.set(x, ny + NH - 1, cv.get(x, ny + NH + 1) or WOOD[2])
+        cv.dither(nx + 1, ny + 1, NW - 2, 2, PARCH[1], 0.4)
+        for _ in range(25):
+            cv.set(rr.randrange(nx + 2, nx + NW - 2), rr.randrange(ny + 4, ny + NH - 3), PARCH[1])
+        # nail
+        cv.rect(nx + NW // 2 - 1, ny + 1, 3, 3, "#3a3340")
+        cv.set(nx + NW // 2 - 1, ny + 1, "#8a8296")
+        # title
+        cv.text(nx + NW // 2, ny + 7, name, SMALL, INK_RED, align="center")
+        tw = SMALL.width(name)
+        cv.rect(nx + NW // 2 - tw // 2, ny + 16, tw, 1, PARCH[2])
+        # description + stack
+        y = ny + 20
+        for ln in SMALL.wrap(desc, NW - 10):
+            cv.text(nx + NW // 2, y, ln, SMALL, INK, align="center")
+            y += 9
+        y += 2
+        for ln in wrap_tags(stack, SMALL, NW - 10):
+            cv.text(nx + NW // 2, y, ln, SMALL, PARCH[4], align="center")
+            y += 9
+        # wax seal
+        seal = (RED[1], RED[2], RED[3]) if kind == "forge" else (ARCANE[1], ARCANE[2], ARCANE[3])
+        sx, sy = nx + NW - 9, ny + NH - 8
+        cv.disc(sx, sy, 4, seal[0])
+        cv.disc(sx, sy, 3, seal[1])
+        cv.set(sx - 1, sy - 1, seal[2])
+        cv.set(sx, sy, seal[0])
+        cv.text(sx - 7, sy - 4, kind.upper(), SMALL, seal[0], align="right")
+    border(cv)
+    svg.add(cv)
+    return svg
 
 # --------------------------------------------------------------------------
 # 4. Contribution snake -> "The Dungeon of Commits" (frame; the workflow
@@ -858,7 +996,8 @@ def footer():
     return svg
 
 
-PANELS = {"banner": banner, "about": about, "grimoire": grimoire, "dungeon-frame": dungeon_frame,
+PANELS = {"banner": banner, "about": about, "questboard": questboard, "spellbook": arsenal,
+          "dungeon-frame": dungeon_frame,
           "guild": guild, "footer": footer}
 
 

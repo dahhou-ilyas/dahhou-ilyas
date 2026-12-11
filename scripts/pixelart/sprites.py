@@ -375,3 +375,65 @@ CRYSTAL = [
     "KKKKKKK",
 ]
 CRYSTAL_PAL = {"K": OUTLINE, "a": ARCANE[2], "A": ARCANE[3], "W": ARCANE[4], "g": GOLD[1]}
+
+
+# --------------------------------------------------------------------------
+# Extra icons (character sheet + AI tools without a devicon)
+# --------------------------------------------------------------------------
+SCROLL = [
+    "KKKKKKKK",
+    "KPppppPK",
+    ".KpkkpK.",
+    ".KppppK.",
+    ".KpkkpK.",
+    "KPppppPK",
+    "KKKKKKKK",
+]
+SCROLL_PAL = {"K": OUTLINE, "P": PARCH[3], "p": PARCH[1], "k": INK}
+
+DIE = [
+    "KKKKKKK",
+    "KwwwwwK",
+    "KwRwwwK",
+    "KwwRwwK",
+    "KwwwRwK",
+    "KwwwwwK",
+    "KKKKKKK",
+]
+DIE_PAL = {"K": OUTLINE, "w": BONE[0], "R": RED[2]}
+
+PLUG = [
+    "...kk....kk...",
+    "...kk....kk...",
+    "...kk....kk...",
+    ".wwwwwwwwwwww.",
+    ".wWWWWWWWWWWw.",
+    ".wWWWWWWWWWWw.",
+    ".wWWWWWWWWWWw.",
+    "..wWWWWWWWWw..",
+    "...wWWWWWWw...",
+    "....wwWWww....",
+    ".....wWWw.....",
+    ".....wWWw..a..",
+    "......ww..aAa.",
+    "...........a..",
+]
+PLUG_PAL = {"k": "#6b6375", "w": "#3a3340", "W": BONE[1], "a": ARCANE[3], "A": ARCANE[5]}
+
+VECTOR = [
+    "...........aaa",
+    "............aa",
+    "...........a.a",
+    "..........a...",
+    "k........a....",
+    "k.......a.....",
+    "k......a......",
+    "k.....a.......",
+    "k....a........",
+    "k...a.........",
+    "k..a..........",
+    "k.a...........",
+    "ka............",
+    "kkkkkkkkkkkkkk",
+]
+VECTOR_PAL = {"k": "#336791", "a": ARCANE[2]}
